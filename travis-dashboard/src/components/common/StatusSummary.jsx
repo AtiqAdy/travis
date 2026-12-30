@@ -25,7 +25,7 @@ function StatusSummary({locations}){
 
     return (
         <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition-colors duration-300 dark:border-slate-700 dark:bg-slate-800">
-            <h2 className="text-sm text-slate-500 dark:text-slate-400">
+            <h2 className="text-sm text-slate-500 gap: '16px' dark:text-slate-400">
                 Current Status
             </h2>
 
