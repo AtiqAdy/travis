@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-
+import { Sun, Moon } from "lucide-react"
 function Header({ isDark, onToggleTheme}){
     const [now, setNow] = useState(new Date()); 
     useEffect(() =>{
@@ -13,30 +13,18 @@ function Header({ isDark, onToggleTheme}){
     }, []);
 
     return (
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-white p-4 transition-colors duration-300 dark:border-slate-700 dark:bg-slate-900"> 
+        <header className="sticky top-0 z-50 flex items-center justify-between bg-white dark:bg-gray-900 p-4 shadow-md"> 
+        <div className="flex items-center gap-3">
             {/* System Name */}
             <div>
                 <h1 className="text-2xl font-bold text-slate-900 dark:text-white">TRAVIS</h1>
+                <p className="text-sm text-slate-500 dark:text-slate-400">Real-Time Traffic Flow Visualization &amp; Patterns</p>
             </div>
-
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-                Real-Time Traffic Flow Visualization &amp; Patterns
-            </p>
-
-            {/* Theme Toggle */}
+        </div> 
+        <div className="flex items-center gap-4">
             <div className="flex items-center gap-4">
-                <button 
-                    type="button" 
-                    onClick={onToggleTheme} 
-                    aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
-                    title={`Switch to ${isDark ? "light" : "dark"} mode`}
-                    className="rounded-full border border-slate-300 p-2 text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">
-                    {isDark ? "☀️" : "🌙" }
-                </button>
-            </div>
-
-            {/* Time and data*/}
-            <div className="flex flex-col items-end">
+                 {/* Time and data*/}
+                <div className="flex flex-col items-end">
                 <span className="text-xl font-semibold">
                     {now.toLocaleTimeString()}
                 </span>
@@ -44,6 +32,17 @@ function Header({ isDark, onToggleTheme}){
                     {now.toLocaleDateString()}
                 </span>
             </div>
+            {/* Theme Toggle */}
+                <button 
+                    type="button" 
+                    onClick={onToggleTheme} 
+                    aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+                    title={`Switch to ${isDark ? "light" : "dark"} mode`}
+                    className="rounded-full border border-slate-300 p-2 text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">
+                    {isDark ? <Sun size={20} /> : <Moon size={20} />}
+                </button>
+            </div>
+        </div>
         </header>
     );
 }
