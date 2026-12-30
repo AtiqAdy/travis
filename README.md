@@ -1,6 +1,8 @@
 # travis
 TRAVIS is a project developed to fulfill TMF4953 Final Year Project 2
 
+> **This is a separate version of TRAVIS**, built with Angular, a JavaScript API and MySQL. The original project, built with React and Firebase, is at [aaidahartini/travis](https://github.com/aaidahartini/travis) and is not changed by this one. The two do not share accounts, sensors or readings.
+
 Real-time traffic flow visualization for UNIMAS roads. ESP32 boards count vehicles and send readings to the API; the web app shows live congestion and trends.
 
 ## What each person can do
@@ -18,7 +20,7 @@ How it is built and why: [docs/system-design.md](docs/system-design.md).
 | `travis-web` | Web app: Angular 22 (TypeScript, which Angular requires) and Tailwind CSS |
 | `travis-api` | API: JavaScript, Node.js and Express |
 | `docker-compose.yml` | Runs MySQL 8.4, the API and the web app together |
-| `travis-dashboard` | The previous React + Firebase version |
+| `travis-dashboard` | An unchanged copy of the original React + Firebase app. This version does not use it |
 
 ## Run it
 
