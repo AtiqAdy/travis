@@ -1,0 +1,331 @@
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css' layer(base);
+@import '@fontsource-variable/overpass';
+
+/*
+  Colour system (60:30:10)
+  60% neutral   canvas + surface     page background, cards, tables
+  30% secondary brand (navy)         header, sidebar, summary band, sign-in panel
+  10% accent    accent (blue)        primary buttons, links, current page, key figure, focus
+  Status colours carry meaning only, and always appear with a shape and a word.
+  Text pairs are at least 4.5:1; control borders and status shapes at least 3:1 (WCAG 2.2 AA).
+*/
+:root {
+  color-scheme: light;
+  --canvas: #f3f6fa;
+  --surface: #ffffff;
+  --ink: #14212e;
+  --muted: #4a5b6c;
+  --line: #d5dde6;
+  --control: #6b7c8d;
+  --brand: #14344f;
+  --brand-soft: #1f4868;
+  --brand-ink: #ffffff;
+  --brand-muted: #c3d3e2;
+  --accent: #0b66c3;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3effb;
+  --danger: #b3261e;
+  --danger-ink: #ffffff;
+  --free: #00796b;
+  --moderate: #c27a00;
+  --heavy: #c0262d;
+  --none: #6b7c8d;
+  --focus: var(--accent);
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #0c1620;
+  --surface: #15222f;
+  --ink: #eaf1f7;
+  --muted: #a9b8c6;
+  --line: #2b3c4d;
+  --control: #7a8fa3;
+  --brand: #1b4468;
+  --brand-soft: #25557f;
+  --accent: #6db3ff;
+  --accent-ink: #06223d;
+  --accent-soft: #1c3853;
+  --danger: #f2857d;
+  --danger-ink: #3a0906;
+  --free: #12a594;
+  --moderate: #d99a1c;
+  --heavy: #e5534f;
+  --none: #8ca0b3;
+}
+
+/*
+  Type: Overpass, drawn from the lettering on highway signs. Two weights: normal and 600.
+  Signature: the circle, triangle and square of the traffic status, as on road signs.
+*/
+@theme {
+  --font-sans: 'Overpass Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 600;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-muted: var(--brand-muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
+}
+
+@layer base {
+  html {
+    /* Keeps focused controls clear of the sticky header (WCAG 2.4.11) */
+    scroll-padding: 6.5rem 0 5rem;
+  }
+  body {
+    @apply min-h-screen bg-canvas text-ink;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  /* Headings and main receive focus from code only, so they need no ring */
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  .on-brand {
+    --focus: #ffffff;
+    @apply bg-brand text-brand-ink;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-surface p-5;
+  }
+  .label {
+    @apply block text-sm font-medium;
+  }
+  .field {
+    @apply mt-1 min-h-11 w-full rounded-lg border border-control bg-surface px-3 py-2 text-base disabled:opacity-60;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-2 border-danger;
+  }
+  .link {
+    @apply inline-flex min-h-8 items-center text-accent underline underline-offset-4 hover:no-underline;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-40 aria-disabled:opacity-60;
+    transition:
+      background-color 150ms,
+      filter 150ms,
+      transform 100ms;
+  }
+  .btn:not(:disabled):hover {
+    filter: brightness(1.12);
+  }
+  .btn:not(:disabled):active {
+    transform: scale(0.97);
+  }
+  .btn-sm {
+    @apply min-h-9 px-3 py-1;
+  }
+  .btn-primary {
+    @apply bg-accent text-accent-ink;
+  }
+  .btn-ghost {
+    @apply border border-control bg-surface text-ink;
+  }
+  .btn-ghost:not(:disabled):hover {
+    @apply bg-accent-soft;
+    filter: none;
+  }
+  .btn-danger {
+    @apply bg-danger text-danger-ink;
+  }
+  .btn-brand {
+    @apply border border-brand-muted text-brand-ink hover:bg-brand-soft;
+  }
+  .error {
+    @apply mt-1 flex items-start gap-1.5 text-sm font-medium text-danger;
+  }
+  .table-wrap {
+    @apply relative overflow-x-auto rounded-xl border border-line bg-surface;
+  }
+  .table-wrap table {
+    @apply w-full text-left text-sm;
+  }
+  .table-wrap thead {
+    @apply bg-accent-soft;
+  }
+  .table-wrap th {
+    @apply px-4 py-3 font-semibold;
+  }
+  .table-wrap td {
+    @apply px-4 py-3;
+  }
+  .table-wrap tbody tr {
+    @apply border-t border-line;
+    transition: background-color 150ms;
+  }
+  .table-wrap tbody tr:hover {
+    @apply bg-canvas;
+  }
+  .skip-link {
+    @apply fixed top-2 left-2 z-50 -translate-y-24 rounded-lg bg-accent px-4 py-3 font-semibold text-accent-ink;
+    transition: transform 150ms;
+  }
+  .skip-link:focus {
+    @apply translate-y-0;
+  }
+
+  /* ---------- Motion: short, and only to explain a change ---------- */
+
+  /* A new admin page arrives */
+  main router-outlet + * {
+    display: block;
+    animation: rise 220ms var(--ease-out) backwards;
+  }
+  dialog[open] {
+    animation: pop 180ms var(--ease-out) backwards;
+  }
+  dialog[open]::backdrop {
+    animation: fade 180ms var(--ease-out) backwards;
+  }
+  .toast {
+    animation: rise 220ms var(--ease-out) backwards;
+  }
+  @media (width < 48rem) {
+    .drawer {
+      animation: slide-in 200ms var(--ease-out) backwards;
+    }
+  }
+  /* Live congestion values glide to their new reading */
+  .meter {
+    transform-origin: left;
+    transition:
+      transform 500ms var(--ease-out),
+      background-color 300ms;
+    forced-color-adjust: none;
+  }
+  @starting-style {
+    .meter {
+      transform: scaleX(0);
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+/* ---------- Map ---------- */
+.leaflet-container {
+  font: inherit;
+  background: var(--canvas);
+}
+/* OpenStreetMap has no dark images, so the light ones are inverted */
+.dark .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9);
+}
+.leaflet-container a.leaflet-control-zoom-in,
+.leaflet-container a.leaflet-control-zoom-out {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--line);
+}
+.leaflet-container .leaflet-control-attribution {
+  color: var(--ink);
+  background: var(--surface);
+}
+.leaflet-container .leaflet-control-attribution a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.leaflet-container .leaflet-popup-content-wrapper,
+.leaflet-container .leaflet-popup-tip {
+  color: var(--ink);
+  background: var(--surface);
+}
+.leaflet-container .leaflet-popup-content p {
+  margin: 4px 0 0;
+}
+.leaflet-container a.leaflet-popup-close-button {
+  width: 28px;
+  height: 28px;
+  line-height: 28px;
+  color: var(--ink);
+}
+.map-sign {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 12px;
+  translate: -50% -100%;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  color: #fff;
+  background: #14344f;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.leaflet-container .leaflet-marker-icon:focus-visible {
+  outline: none; /* the marker itself has no size, so its sign shows the focus */
+}
+.leaflet-marker-icon:focus-visible .map-sign {
+  outline: 3px solid #fff;
+  box-shadow: 0 0 0 6px #14212e;
+}
+.map-sign svg {
+  forced-color-adjust: none;
+}
+
+/* People who ask their device for less motion get none of the above */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
